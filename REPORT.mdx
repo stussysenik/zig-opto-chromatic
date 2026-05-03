@@ -1,0 +1,38 @@
+# Opto-Chromatic Report: Material Simulation
+
+## Mathematical Foundation
+
+The visual core of this showcase relies on **Fractional Brownian Motion (fbm)** to simulate the turbulent, yet organic nature of heat-treated metals and ionized gas.
+
+### 1. The Interference Logic
+Materials like titanium develop an oxide layer when heated. The thickness of this layer dictates the color through thin-film interference. We simulate this by mapping a noise field $f(x, y, t)$ to a custom aerospace spectrum.
+
+```glsl
+vec3 palette(float t) {
+    vec3 a = vec3(0.1, 0.1, 0.2); // Anodic Base
+    vec3 b = vec3(0.4, 0.2, 0.6); // Violet Shift
+    vec3 c = vec3(0.2, 0.4, 0.8); // Cobalt Peak
+    vec3 d = vec3(0.8, 0.7, 0.3); // Titanium Gold
+    
+    // Smooth transition logic
+    return mix_spectrum(a, b, c, d, t);
+}
+```
+
+### 2. Implementation Contrast
+
+| Feature | Zig (Native) | GLSL (Web) |
+| :--- | :--- | :--- |
+| **Precision** | f32 / f64 native | f32 shader-unit |
+| **Performance** | Multi-threaded possible | GPU Parallel |
+| **Output** | Raw PPM / Binary | Buffer Viewport |
+| **Use Case** | Batch material textures | Real-time UI/HUD |
+
+## Technical Accomplishments
+
+- **Deterministic Generation**: The Zig generator produces identical frames every run, ensuring consistent aerospace textures for external pipelines.
+- **Hybrid Pipeline**: Using Bun to manage a modern web stack while keeping the Zig core for heavy-duty rendering.
+- **Visual Fidelity**: Achieved a non-linear color shift that mimics real-world spectral data of aerospace alloys.
+
+---
+*Report generated on Sunday, May 3, 2026*
